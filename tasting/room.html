@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Winé テイスティングノート 部屋の合言葉</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<nav><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav>
+<h1>部屋に入る</h1>
+<p>Winé テイスティングノートの「部屋」に招待されています。</p>
+<p>合言葉：<strong id="code" style="font-size:1.6em;letter-spacing:.15em">—</strong></p>
+<p><a id="open" href="winetasting://open/room">アプリで開く</a></p>
+<p>開かないときは、アプリの練習タブ「みんなで」→「合言葉で入る」に上の合言葉を入れてください。</p>
+<p>アプリをお持ちでない方：<a href="https://apps.apple.com/jp/app/id6848157324">App Store で見る</a></p>
+<script>
+(function () {
+  var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+  if (!/^[A-HJ-NP-Z2-9]{8}$/.test(c)) return;
+  document.getElementById('code').textContent = c.slice(0, 4) + ' ' + c.slice(4);
+  document.getElementById('open').href = 'winetasting://open/room?c=' + c;
+})();
+</script>
+</body></html>
